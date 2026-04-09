@@ -27,14 +27,4 @@ class TransactionRequest extends FormRequest
             'amount' => 'required|numeric|min:1'
         ];
     }
-
-    public function messages()
-    {
-        return [
-            'user_id.required' => 'User ID wajib diisi.',
-            'user_id.exists' => 'User ID tidak ditemukan.',
-            'amount.required' => 'Nominal transaksi wajib diisi.',
-            'amount.min' => 'Nominal transaksi minimal adalah 1.'
-        ];
-    }
 }

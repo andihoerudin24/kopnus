@@ -1,0 +1,110 @@
+openapi: 3.0.0
+info:
+  title: Wallet API Kopnus
+  description: API transaksi member (Inquiry, Deposit, Withdraw)
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000/api/v1/wallet
+    description: Local server
+
+paths:
+  /inquiry:
+    post:
+      summary: Cek Saldo Member
+      tags:
+        - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  example: 1
+      responses:
+        '200':
+          description: Berhasil mengambil saldo
+        '404':
+          description: User/Wallet tidak ditemukan
+
+  /deposit:
+    post:
+      summary: Setor Tunai (Deposit)
+      tags:
+        - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  example: 1
+                amount:
+                  type: number
+                  example: 50000
+      responses:
+        '200':
+          description: Deposit berhasil
+        '500':
+          description: Kesalahan server
+
+  /withdraw:
+    post:
+      summary: Tarik Tunai (Withdraw)
+      tags:
+        - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  example: 1
+                amount:
+                  type: number
+                  example: 20000
+      responses:
+        '200':
+          description: Penarikan berhasil
+        '422':
+          description: Saldo tidak mencukupi
+  /history:
+    post:
+      summary: Histori Transaksi Member
+      tags:
+        - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                  example: 1
+      responses:
+        '200':
+          description: Berhasil mengambil histori
+          content:
+            application/json:
+              example:
+                status: "success"
+                data: [
+                  {
+                    "reference_id": "WD-ABC123XYZ",
+                    "type": "withdraw",
+                    "amount": 20000,
+                    "balance_after": 30000,
+                    "created_at": "2023-10-27 10:00:00"
+                  }
+                ]

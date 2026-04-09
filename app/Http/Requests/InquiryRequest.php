@@ -26,12 +26,4 @@ class InquiryRequest extends FormRequest
             'user_id' => 'required|exists:users,id'
         ];
     }
-
-    public function messages()
-    {
-        return [
-            'user_id.required' => 'User ID wajib diisi.',
-            'user_id.exists' => 'User ID tidak ditemukan di sistem kami.'
-        ];
-    }
 }

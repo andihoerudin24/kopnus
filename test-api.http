@@ -1,0 +1,31 @@
+### 1. Inquiry Balance
+# POST http://localhost:8000/api/v1/wallet/inquiry
+# Accept: application/json
+# Content-Type: application/json
+
+# {
+#     "user_id": 1
+# }
+
+
+# POST http://localhost:8000/api/v1/wallet/deposit
+# Accept: application/json
+# Content-Type: application/json
+
+# {
+#   "user_id": 1,
+#   "amount": 5000
+# }
+
+
+POST http://localhost:8000/api/v1/wallet/withdraw
+Accept: application/json
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "amount": 9000
+}
+
+
+
